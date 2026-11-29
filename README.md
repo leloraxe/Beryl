@@ -1,5 +1,7 @@
 # Beryl helper: pk_s.dll
 
+**Looking for the mod?** The full guide to Beryl - LOD Optimisation (what it changes, the settings, the measurements, the limits) is in [GUIDE.md](GUIDE.md). The Detail Distance module (pk_s.dll) is in [Releases](https://github.com/leloraxe/Beryl/releases/latest).
+
 Source code of the one compiled file shipped with **Beryl - LOD Optimisation**, an unofficial fan-made mod for Palworld. Everything else in the mod is plain Lua and a .pak file.
 
 ## What it does
