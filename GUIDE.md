@@ -20,6 +20,10 @@ At the default settings, each of the game's own model versions appears exactly w
 
 ![What Beryl changes](images/page-1-changes.png)
 
+### Mountains up close
+
+![Mountains up close: the full model and the lighter version](images/mountains-up-close.png)
+
 ### Your settings
 
 ![Beryl's rows in the game's Graphics menu](images/page-2-settings.png)
