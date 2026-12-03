@@ -2,7 +2,7 @@
 
 Download the mod from [Nexus Mods](https://www.nexusmods.com/palworld/mods/6089) or [CurseForge](https://www.curseforge.com/palworld/lua-code-mods/beryl-lod-optimisation). The optional Detail Distance module is in this repository's [Releases](https://github.com/leloraxe/Beryl/releases/latest). This page holds every detail: what changes, the settings, the measurements, the limits and how it was tested.
 
-![Beryl - LOD Optimisation](images/beryl-intro.gif)
+![Beryl - LOD Optimisation](images/beryl-intro.webp)
 
 *Choose how far, and how finely, Palworld draws its world.*
 
