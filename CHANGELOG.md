@@ -1,6 +1,67 @@
 # Changelog
 
-The full history of Beryl - LOD Optimisation. The downloads carry the last two versions only.
+The full history of Beryl - LOD Optimisation. The downloads carry the last three versions only.
+
+## 0.4.4-beta - one download, mountains and trees follow View Distance (December 2026)
+
+0.4.4 replaces 0.4.3-beta, the version published before it. This entry covers everything since 0.4.3-beta.
+
+Beta is our choice of word for a version that has been run on one machine only (Linux with Proton), and whose newest parts are the least tested. In this version these are the mountain rule by View Distance, the tree switch and the tree shape changes, the nine new light tree shapes, and `pk_s.dll` inside the main download. It does not promise more than that: read "Known issues and limits" below.
+
+**Changed**
+
+- **One download, with `pk_s.dll` inside.** The download now holds the `Beryl` folder (with `pk_s.dll` next to `enabled.txt`), `Beryl_P.pak`, and a `source` folder with the source code of `pk_s.dll`. The separate module of 0.4.3 is gone. `pk_s.dll` is a small compiled file (8,704 bytes), the same file as the 0.4.3 module. In 0.4.4, at each View Distance level, it writes the on-screen sizes at which 1,098 mountains and 121 trees change shape. Without it (an antivirus removed it, or the file is missing), Beryl still runs, the menu looks the same and the close-up switches still work. But View Distance no longer moves the shape changes of mountains and trees as described below: the trees and the mountains in Beryl's `.pak` file keep the sizes cooked in it, and the 261 mountains drawn from the game's own file (see "Removed") switch at the game's own sizes. `UE4SS.log` tells which case you are in: a line "Mountain and tree thresholds: ... DLL ready" means the file works, a line "Mountain and tree thresholds: off, PAK values kept (...)" means the sizes are not written, with the reason in brackets.
+- **Mountains follow a new rule, set by View Distance. It replaces the 60 % and 70 % steps of 0.4.3.** Sizes below are the share of the screen height a mountain fills. With "Reduce Close-Up Detail (Mountains)" on (the default), 1,017 of the 1,098 mountains that follow the rule show three shapes from Medium up: the lighter shape up close (the game's own for most, one of Beryl's for some), an in-between shape, then the lightest. For most mountains, the in-between shape comes in at 50 % at Medium and the lightest at 20 %; from Low to Ultra, the in-between shape comes in at 54, 50, 46, 42, 38 and 34 %, and the lightest at 22, 20, 18, 16, 14 and 12 %. At Very Low, most mountains show two shapes: the lighter one, then the lightest at 45 %. The other mountains show one (8 of them), two (44) or four (29) shapes at Medium and above.
+- **Mountains and trees: the "on" switch is locked below High.** At View Distance Very Low, Low and Medium, "Reduce Close-Up Detail (Mountains)" and "Reduce Close-Up Detail (Trees)" are locked on: the row shows on and a click is undone. From High, you can turn either off to get the game's full model back up close. For most mountains and trees, the full model then stays in front until the mountain or tree fills 92 % of the screen height at High, 84 % at Very High, 76 % at Epic and 68 % at Ultra. Your own choice is kept while the row is locked and comes back when you set View Distance to High or above. At the default settings (Medium), both are on.
+- "Reduce Close-Up Detail" (off by default) has a new tooltip. It still does not touch mountains, and it no longer touches the 121 trees of the tree switch. It still works on every other model, including the small palm tree and the trees outside those 121.
+- The new and changed tooltips of the three "Reduce Close-Up Detail" rows are in the same game languages as before. They were written with AI help and have not been checked by native speakers.
+- **Changing View Distance stutters less.** After a change of View Distance, of the terrain settings or of a close-up switch, Beryl gives each object around you its new values in small steps spread over time. A step is now about 4 ms, with a pause of at least 10 ms before the next; it was about 20 ms, with a pause of 30 ms. In the author's game the longest step fell from 21-30 ms to 5-17 ms. The work is the same, so it takes longer to reach every object: 12 to 38 seconds in that game, against 11 to 14 before. Objects get their new values one after the other during that time. The same small steps run when you enter a world, apart from a few longer ones while Beryl first looks at what is around you (up to about 35 ms in the author's game).
+
+**Added**
+
+- **A new setting, "Reduce Close-Up Detail (Trees)", on by default.** It covers 121 of the 177 tree models, which are 94 % of the tree copies in the world. Up close, these trees show a lighter shape of Beryl's in place of the game's full model. With the switch on, a tree shows at most four shapes: that near shape, a middle shape (at 50 % of the screen height at Medium), a light shape where the tree has one (at 20 % at Medium), and last the game's own far shape. The sizes for the other levels are the same as for mountains. At Very Low there is the near shape, then the lightest at 45 %. The other 56 tree models are not under the switch.
+- **Nine trees get a new light shape**: six spruces and three yuccas. It sits between their middle shape and the game's far shape.
+- **The small palm tree gets a far shape of 150 faces**, after its shapes of 1,002, 785 and 702 faces. This palm is not under the tree switch: it keeps the game's full model up close and follows "Reduce Close-Up Detail".
+- **In-between shapes for mountains.** 27 mountains that went straight from the game's lighter shape to the lightest now have an in-between shape. In 0.4.3, 45 mountains whose lighter shape was much cruder kept their full model; in 0.4.4 only 2 do. The others show a lighter shape of Beryl's up close (132 mountains stop at a shape of Beryl's, against 50 in 0.4.3).
+
+**Removed**
+
+- **The "Detail Distance" row, and with it the separate module that carried it.** View Distance is now the only setting that moves where mountains and trees change shape. The models Detail Distance used to move (bushes, buildings, rocks and the trees outside the 121) now keep the sizes they have in the `.pak` file, the ones of Detail Distance Medium (the models given back to the game, below, use the game's own); View Distance still moves them through the game's own scale, as before. If you used another Detail Distance level than Medium, that choice is gone.
+- **Decor rocks: 282 models are no longer lightened.** The game draws its own shapes for them until they are redone. We judged them not up to the current standard. Far away, the game's shapes for these rocks have more faces than Beryl's had; we did not measure what this does to the frames per second where they are drawn.
+- **261 mountains and 287 other models are now drawn from the game's own files** (282 of the 287 are the decor rocks above). The 261 mountains show three shapes that are all the game's own, so Beryl's copy added nothing (for 29 of them, Beryl's far shape saved fewer than 100 faces and was dropped). 558 mountains also lost shapes of Beryl's that were never drawn. The 261 mountains still follow the rule above: `pk_s.dll` writes their sizes at every level.
+- **The `.pak` file is smaller: 300,914,353 bytes (about 301 MB), against about 431 MB in 0.4.3.** The models above account for the difference.
+
+**Speed**
+
+We have not measured 0.4.4 as a whole. No overall figure is claimed.
+
+Two parts of 0.4.4 were measured on their own, on the 0.4.3 files plus that part, at Medium, on a Ryzen 7 8700G with Radeon 780M integrated graphics (Linux with Proton), in one game session, with the part switched on and off in turn:
+
+- The small palm tree's far shape: +2.2 % at a palm grove and +0.3 % at a second view (4 December 2026). Its far shape is the one 0.4.4 ships; its switch size in the 0.4.4 `.pak` file was not checked against that run.
+- The new light spruce shapes: +0.2 % in a forest, within the noise of the bench (5 December 2026). These were measured at other switch sizes than the ones shipped.
+
+The mountain rule, the tree switch, the smaller file and the decor rocks given back to the game have no figure. No figure comes from a Steam Deck. For 0.4.3 as a whole, measured on 2 December 2026, the gains were +1.3 % to +3.5 % over twelve views (see the 0.4.3 entry below); they do not carry over to 0.4.4. Results on your machine may differ: please tell us what you see.
+
+**Not changed**
+
+- `pk_s.dll` is the same file as in 0.4.3. The NPC camp rule, the stone mill, the plants, the mining rocks, and the Custom Terrain, Terrain Detail, Grass Distance and Grass Density rows (labels and tooltips included) are as in 0.4.3.
+
+**Good to know**
+
+- Coming from an earlier version (0.1.0 to 0.4.3): same folder and same file names, the `Beryl` folder and `Beryl_P.pak`. Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files, and put `settings.ini` back (see "Updating Beryl" in `INSTALL.txt`). If you had the Detail Distance module, there is nothing to remove separately: the same `pk_s.dll` is in this download.
+- A `settings.ini` from 0.4.3 keeps working, and its old Detail Distance line is ignored. Going back to 0.4.3 with a `settings.ini` saved by 0.4.4 starts 0.4.3 on its defaults.
+- If another mod replaces the same models: a model that another mod replaced is left exactly as that mod made it, and the log counts it as "refused". If at least four mountains are refused in one pass and no change at all is accepted, Beryl takes this to mean the files are not the ones it expects (another mod's mountains, or a game update). It then puts back what it wrote and switches the writing off until the game restarts, for mountains and trees alike; the log says so. A replaced tree never causes this.
+- On 9 December 2026, in the author's game (Linux with Proton), a test build one step before this version started with the log line "Mountain and tree thresholds: 1219 models (1098 mountains, 121 trees), DLL ready". With the test build before that one, in the author's world at Medium, the log counted 140 of the 1219 models loaded, 55 written, 85 unchanged and 0 refused.
+
+**Known issues and limits**
+
+- The new mountain rule, the tree switch and the new tree shapes were checked in Beryl's tables and with our own test scripts. They have been looked at in game very little so far. If you see something that looks wrong on a mountain or a tree, please tell us.
+- Not looked at in game: whether the new tooltip sentences fit their bubble in every language; the new lines in `UE4SS.log` other than the ones quoted above; whether trees already in the world pick up new sizes after a View Distance change without leaving the world; the cost of the first time `pk_s.dll` writes the sizes; a tree being struck or felled; the fade between shapes; trees far away whose shape the game forces, which keep the game's shape; and turning the tree switch off or on at High in a forest, which may cause a short hitch.
+- The rule covers 1,098 of the 1,144 mountain models Beryl lists. We did not look at what the other 46 show.
+- Another mod that replaces models: we have not tried one. A replaced tree model is left alone; the four-mountain case above has never been seen in game.
+- The game without `pk_s.dll` was not tried in 0.4.4.
+- The limits of 0.4.0 below still apply, among them the NPC camp rule, which is little tested, and the fact that the mod does not check the game version: after a game update, remove Beryl completely (see "Removing Beryl completely" in `INSTALL.txt`) until a Beryl version names the new game version.
+- Hosted co-op, Windows without Proton and any other machine are not tried.
 
 ## 0.4.3-beta - mountains: a lighter shape up close, steps at Medium, one rule with the module (December 2026)
 
@@ -199,5 +260,6 @@ First public release of Beryl. Unofficial fan-made mod.
 We would love to hear how it goes. Leave a comment, share your experience or
 report a bug so we can investigate and improve Beryl:
 
-- Bugs: the Bugs tab of the Nexus Mods page, https://www.nexusmods.com/palworld/mods/6089?tab=bugs
-- Comments and ideas: the Posts tab of the Nexus Mods page, https://www.nexusmods.com/palworld/mods/6089?tab=posts
+- Nexus Mods: https://www.nexusmods.com/palworld/mods/6089 (Posts and Bugs tabs)
+- CurseForge: the Comments section of https://www.curseforge.com/palworld/lua-code-mods/beryl-lod-optimisation
+- GitHub: https://github.com/leloraxe/Beryl/issues
