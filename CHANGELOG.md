@@ -1,6 +1,68 @@
 # Changelog
 
-The full history of Beryl - LOD Optimisation. The downloads carry the last three versions only.
+The full history of Beryl - LOD Optimisation. The downloads carry the last four versions only.
+
+## 0.5.0-beta - Palworld 1.1, a ground that keeps the game's detail, Beryl at the first frame of a load (December 2026)
+
+0.5.0 replaces 0.4.4-beta, the version published before it. This entry covers everything since 0.4.4-beta.
+
+Tested on Palworld 1.1 (client build 27199634) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff). On 1.1, this version was loaded into a saved game world and played for two minutes, with no error from Beryl and the log line that says the DLL works (16 December 2026); the parts looked at closely in a game world were seen on test builds on Palworld 1.0.5.
+
+Beta is our choice of word for a version that has been run on one machine only (Linux with Proton), and whose newest parts are the least tested. In this version these are the changes made for Palworld 1.1 in the `.pak` file, the rocks that now follow the mountain rule, the new tree shapes, the Large Terrain Tiles row, the way Beryl applies its values right after a load, and the oil platform's whole-range loading. It does not promise more than that: read "Known issues and limits" below.
+
+**Palworld 1.1**
+
+- **1.1 changed 120 of the models in Beryl's file, mostly around the World Tree.** 114 of them only changed their collision: they now carry 1.1's collision and keep Beryl's lighter shapes. 6 were reshaped by 1.1. 5 of those are mountains. For three of them (Cliff Formation 2, a stone cliff rock and a crystal cluster), Beryl's extra shape is cut again from 1.1's shapes, and they are back in Beryl's file. The other two (the cliffs of a boss arena) are drawn from the game's file, and Beryl only sets their switch distances. The sixth, an island cliff with 3 copies, is not a mountain and is simply the game's.
+- **1.1 also changed about 100 game models that Beryl adjusts without replacing.** Beryl's version check compares the number of shapes of a model with what it expects and skips the ones that differ (28 models). Most of the others have a single shape, so there is nothing to lighten (59), and 9 keep the same number of shapes. One mountain served by the game, an island cliff, changed its switch sizes in 1.1: `pk_s.dll` refuses to write it, which leaves the game's own sizes (the log counts it as refused; that is expected).
+- **Beryl 0.4.4 and older were made for 1.0.5.** On 1.1, the `.pak` file of 0.4.4 puts back the old copies of 121 models (one more than above: a tree that 0.5.0 leaves to the game; older versions were not compared): it puts the collision of 1.0.5 back on 114 of them, and for two of them it may read data of the wrong size when the model loads (a possible crash; not seen in game). Update to 0.5.0.
+
+**Changed**
+
+- **Beryl decides from the first frame after a load.** After you enter a world, return to it or fast travel, Beryl now applies its values while the new cell is still hidden, instead of correcting the game afterwards. It catches up in bursts during a load, reads each piece once, raises the game's streaming budgets behind the loading screen, and starts with the oil platform. In the author's game, on test builds, one load's catch-up pass took 4,327 ms before this change and 306 ms after it (one reading each); part of the work now happens earlier, while the cell is hidden, so this is not the whole cost of a load.
+- **The main parts of the oil platform appear and go away together.** Beryl sets the loading range of the platform's part of the world from View Distance (about 609 m at Low, never more than about 1 km), so its cells come and go together, and its big pieces are written right after a fast travel. The pylons standing in the water take the range of the legs. At Low, on a test build, the platform was shown whole at 593 m from its cell and gone whole at 618 m. Small pieces that the game itself draws only up close keep their short range.
+- **Very Low and Low: the range cut goes through the game's own View Distance scale.** It used to be written on every piece after it appeared; the cut now applies as the models load.
+- **The far copies of the walls of player bases keep the game's range.** They end where the game's Building Drawing Distance ends, times the game's View Distance scale, instead of being cut shorter at Very Low and Low.
+- **Custom Terrain off now keeps the game's own ground detail.** 0.4.4 used a lighter Low detail instead. The author's bench shows a cost of up to about 1 % on four views and 0.12 % on average against a close copy of the light ground (14 December 2026, on Palworld 1.0.5): switch Custom Terrain on and choose a lower Terrain Detail if you want that speed back. With Custom Terrain on, the steps of Terrain Detail changed. The tooltip of Custom Terrain is rewritten in every language.
+- **Rarely placed trees are drawn by the game again.** 98 tree models (the ones in boss arenas and dungeons, the big trees, and trees with fewer than 50 copies in the world) went back to the game: 58 of them were under the tree switch, which now covers 64 tree models (with the yellow oak, below). We measured Beryl's shapes against the game's for 35 open-world trees and for the big trees: most were worse or the same. The ones in boss arenas and dungeons went back to the game without a comparison. The general "Reduce Close-Up Detail" switch still caps them at the game's half. The `.pak` file is about 46 MB smaller for this.
+- **The three Norway spruces (forests 1 to 3 and their snow twins) get new middle and light shapes.** The middle shape is remade from Beryl's near shape. Computed on the model, this draws about 12 % more spruce faces than before; it was not benched.
+- **The floating-island stalactites follow the mountain rule.** 2 models (1,033 copies in all) show the game's half up close, an in-between shape of Beryl's, then the lightest, with the sizes of the mountains. The in-between shapes have 1,078 and 2,003 faces. We computed about 2.7 million faces fewer than 0.4.4 in the census of the world (about 1.8 million from the mountain rule and 0.9 million from the in-between shapes); this was not benched. These two shapes have not been looked at in a game yet.
+- **171 decor rocks follow the mountain rule.** They now work like mountains, under "Reduce Close-Up Detail (Mountains)": up close the game's half instead of the full model, then an in-between shape, then the lightest, at the mountains' sizes. 157 of them already have an in-between shape in the game: they stay the game's own files, and Beryl only sets their switch distances. 14 have none: they get an in-between shape of Beryl's (half or 65 % of the faces of the game's half), in Beryl's file. Rocks with only two shapes in the game are left as they were. Not benched; the 14 new shapes were measured with our tools, not looked at in a game.
+- **Four more trees get a light shape for far away.** A bamboo, two coconut palms and a pink oak (11,142 copies in all) get a new light shape between their middle shape and the far card, like the spruces and yuccas of 0.4.4. The author saw these shapes in game on a 0.4.4 test build, with other switch sizes; not on this version, and not benched.
+- **The yellow oak reaches its far card.** One oak (the yellow "White Desktop Forest" oak, 1,971 copies) never switched to its far card, because its file closes it: it kept a shape of 880 faces to the end of the loaded area. Beryl now opens the card at the size its red twin uses, and the yellow oak follows the tree switch like its twin. The game itself had never drawn this card: tell us if it looks wrong. Without `pk_s.dll`, the oak stays as in the game.
+- **The eight stone building pieces that you build with are the game's own again.** Beryl's file no longer replaces them.
+- **A floating house top.** On one house of the world, the roof and the upper walls stayed in view alone between about 100 m and 400 m, after the rest of the house had gone. Beryl now ends these 15 pieces with the walls (plus 13 to 16 m). The log says "House tops: N pieces aligned". Palworld 1.1 did not change this house.
+- **Beryl reads less while you play.** A model's name is kept by its address while the game's model registry is live, instead of being read at each visit; and two tables of model data are merged into one smaller table, so the `Scripts` folder is about 0.7 MB smaller. Neither change was benched.
+- **The `.pak` file is smaller: 243,686,408 bytes (about 244 MB), against about 301 MB in 0.4.4.** About 46 MB less comes from the rarely placed trees given back to the game, and about 15 MB less with the 1.1 update (the 6 models it reshaped, left to the game at first, and the new collision of 114 models); the new shapes of this version (14 rocks, four trees and three mountains), less the eight stone pieces given back, add about 3 MB.
+- **Settings backups:** Beryl keeps the last five copies of `settings.ini` (`.previous`, then `.previous.1` to `.previous.4`) instead of an ever longer pile.
+
+**Added**
+
+- **A new row, "Large Terrain Tiles".** The desert, the coast and islands and the canyon are drawn with very large ground tiles that the game draws in full detail far around you. The row (Game, 1 Step Lighter, 2 Steps Lighter) draws the nearby ones with less detail, never heavier than the game. Default: 1 step lighter at View Distance Medium, the game's own at the other levels. The row shows when Custom Terrain is on; with Custom Terrain off, the default applies and a stored choice is kept for later. Measured on a test build at Medium, on Palworld 1.0.5, one 30-second reading per view: +6.0 %, +6.3 % and +4.4 % on three views (14 December 2026). With 2 steps, ground grass may show through rocks on the canyon bridge. Its tooltips are in the same game languages as before, written with AI help and not checked by native speakers.
+- **Read-only log lines.** `UE4SS.log` now carries a "Base probe" line (it counts what an online client holds around a base, and changes nothing), platform and fast-travel lines, and lines about what Beryl applied while a world loads and the loading screen is up. The line about new components also counts the trees, and a model that `pk_s.dll` refuses is named once. They are there to help with bug reports.
+- Small fixes: a camp piece waiting while the game cannot read the world is retried one second later; the "probe N of 7 hooks" line counts the hooks of the session.
+
+**Not changed**
+
+- `pk_s.dll` is the same file as in 0.4.4 and 0.4.3 (8,704 bytes). The NPC camp rule, the stone mill, the plants, the mining rocks and the grass rows are as in 0.4.4. The mountain rule is the one of 0.4.4, and the tables of View Distance sizes are the same: it now covers 1,271 models, 1,100 mountains (1,098 in 0.4.4; the two new ones are the stalactite models) and the 171 rocks above, 851 of them drawn from Beryl's file and 420 from the game's own.
+
+**Speed**
+
+We have not measured 0.5.0 as a whole. No overall figure is claimed. The parts measured on their own are in the "Performance" section of [GUIDE.md](GUIDE.md#performance). Results on your machine may differ: please tell us what you see.
+
+**Good to know**
+
+- Coming from an earlier version (0.1.0 to 0.4.4): same folder and same file names, the `Beryl` folder and `Beryl_P.pak`. Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files, and put `settings.ini` back (see "Updating Beryl" in `INSTALL.txt`).
+- A `settings.ini` from 0.4.3 or 0.4.4 keeps working. Going back to 0.4.4 with a `settings.ini` that holds a Large Terrain Tiles choice makes 0.4.4 start on its defaults.
+- Use one copy of UE4SS only: never the Workshop copy and a hand-made copy together.
+- The log line that says the DLL works is now "Mountain and tree thresholds: 1335 models (1271 mountains, 64 trees), DLL ready".
+
+**Known issues and limits**
+
+- The changes made for Palworld 1.1 were checked with our own tools: for the 114 models, the collision and the data before the shapes against the files of 1.1, byte by byte, and Beryl's shapes against Beryl's earlier files; the extra data files of 1.1 were checked for size and headers only. What they look like in game, how their collision plays, and the five mountains left to the game, were not looked at.
+- The oil platform, Large Terrain Tiles and the first-frame loading were looked at in the author's game on test builds made after 0.4.4, on Palworld 1.0.5; not on this version, and not on 1.1. On 1.1, this version was loaded into a saved game world and played for two minutes, with no error from Beryl and the log line that says the DLL works (16 December 2026).
+- The new shapes of this version (three mountains cut again from 1.1, 14 rocks, four trees) and the yellow oak's far card were checked with our own tools, not looked at in a game.
+- The limits of 0.4.4 below still apply, among them the NPC camp rule, which is little tested, and the fact that the mod does not check the game version: after the next game update, look for a Beryl version that names it, or remove Beryl completely (see "Removing Beryl completely" in `INSTALL.txt`).
+- Hosted co-op, Windows without Proton and any other machine are not tried.
 
 ## 0.4.4-beta - one download, mountains and trees follow View Distance (December 2026)
 
