@@ -1,6 +1,17 @@
 # Changelog
 
-The full history of Beryl - LOD Optimisation. The downloads carry the last four versions only.
+The full history of Beryl - LOD Optimisation. The downloads carry the last five versions only.
+
+## 0.5.1-beta - Ambient Occlusion, rocks, bamboo and the Graphics menu
+
+- Ambient Occlusion is now in Graphics under Shadows. Light, the default, keeps soft shading in corners and under trees while skipping fine detail from individual objects. Choose Full for Palworld’s original shading.
+- Beryl adds lighter shapes for 11 more decorative rocks and one type of bamboo.
+- After you apply changes, the Graphics menu keeps Beryl’s rows visible as it fades out. This fixes a brief flash of the original rows.
+
+Tested on Palworld 1.1 (client build 27199634) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff). We checked the menu on Linux with Proton. Native Windows and the overall frame rate change remain unverified.
+
+- Coming from an earlier version (0.1.0 to 0.5.0): same folder and same file names, the `Beryl` folder and `Beryl_P.pak`. Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files, and put `settings.ini` back (see "Updating Beryl" in `INSTALL.txt`).
+- Before going back to 0.5.0, restore your previous settings.ini. If the file contains ambient_occlusion, 0.5.0 falls back to defaults.
 
 ## 0.5.0-beta - Palworld 1.1, a ground that keeps the game's detail, Beryl at the first frame of a load (December 2026)
 
@@ -325,3 +336,5 @@ report a bug so we can investigate and improve Beryl:
 - Nexus Mods: https://www.nexusmods.com/palworld/mods/6089 (Posts and Bugs tabs)
 - CurseForge: the Comments section of https://www.curseforge.com/palworld/lua-code-mods/beryl-lod-optimisation
 - GitHub: https://github.com/leloraxe/Beryl/issues
+
+Made with OpenAI Codex and Claude under LeLorax's direction.

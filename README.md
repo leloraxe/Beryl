@@ -6,16 +6,24 @@
 
 This is the source code of the one compiled file inside **Beryl - LOD Optimisation**, an unofficial fan-made mod for Palworld. Everything else in the mod is plain Lua and a .pak file. The download holds `pk_s.dll` next to its source code (the `source` folder: `pk_s.c` and `build_dll.sh`), so you can read it, build it and compare it.
 
-## What it does
+## Beryl 0.5.1
 
-Beryl's Lua code cannot write a model's level-of-detail thresholds by itself: UE4SS gives Lua no way to do it. `pk_s.dll` does that one job. In 0.5.0, Beryl asks it to write, at each View Distance level, the switch sizes of 1,335 models (1,271 mountains and rocks, 64 trees): the on-screen sizes at which they change shape. In 0.4.4 it did the same job for the mountains and trees of that version.
+- Ambient Occlusion is now in Graphics under Shadows. Light, the default, keeps soft shading in corners and under trees while skipping fine detail from individual objects. Choose Full for Palworld’s original shading.
+- Beryl adds lighter shapes for 11 more decorative rocks and one type of bamboo.
+- After you apply changes, the Graphics menu keeps Beryl’s rows visible as it fades out. This fixes a brief flash of the original rows.
+
+[Download the complete mod](https://github.com/leloraxe/Beryl/releases/tag/v0.5.1-beta) · [Update instructions](GUIDE.md)
+
+## What the DLL does
+
+Beryl's Lua code cannot write a model's level-of-detail thresholds by itself: UE4SS gives Lua no way to do it. `pk_s.dll` does that one job. In 0.5.1, Beryl asks it to write, at each View Distance level, the switch sizes of 1,346 models (1,282 mountains and rocks, 64 trees): the on-screen sizes at which they change shape. In 0.4.4 it did the same job for the mountains and trees of that version.
 
 - It reads `cmd.txt` and answers in `res.txt`. Both files sit in the mod's own folder, next to the DLL.
 - For each order, it checks that the memory it is given is readable and holds the expected old values, then writes the new thresholds. If the old values do not match, it writes nothing.
 - It imports eight functions from `kernel32.dll` and nothing else: file read and write, memory query and allocation. No network, no registry, no process or thread creation, no other library.
-- If it cannot write, or if the file is missing, Beryl keeps the values in its .pak file, writes one line about it in `UE4SS.log`, and the rest of the mod keeps working. When it works, that line reads `[Beryl] Mountain and tree thresholds: 1335 models (1271 mountains, 64 trees), DLL ready`.
+- If it cannot write, or if the file is missing, Beryl keeps the values in its .pak file, writes one line about it in `UE4SS.log`, and the rest of the mod keeps working. When it works, that line reads `[Beryl] Mountain and tree thresholds: 1346 models (1282 mountains, 64 trees), DLL ready`.
 
-The whole source is one file of 60 lines: [pk_s.c](pk_s.c). It is the same file as in 0.4.4 and as the optional module of 0.4.3: 0.5.0 changes what the Lua code asks it to write, not the DLL.
+The whole source is one file of 60 lines: [pk_s.c](pk_s.c). It is the same file as in 0.4.4 and as the optional module of 0.4.3. Beryl 0.5.1 updates the list of models in Lua and keeps the same DLL.
 
 **Tested on Palworld 1.1 (client build 27199634) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff).** See "Limits and testing" in [GUIDE.md](GUIDE.md) for what was run.
 
@@ -27,7 +35,7 @@ You need LLVM: `clang`, `lld-link` and `llvm-dlltool`.
 ./build_dll.sh
 ```
 
-The build is reproducible (`/brepro`): the same source gives the same bytes. The file shipped in Beryl 0.5.0 Beta is 8,704 bytes, with this SHA-256:
+The build is reproducible (`/brepro`): the same source gives the same bytes. The file shipped in Beryl 0.5.1 Beta is 8,704 bytes, with this SHA-256:
 
 ```
 0d8019f7d2175e28b89de984adf89f314a55c0add2792c5ddb0f531c74772e9f
