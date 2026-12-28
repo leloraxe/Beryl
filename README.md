@@ -6,17 +6,17 @@
 
 This is the source code of the one compiled file inside **Beryl - LOD Optimisation**, an unofficial fan-made mod for Palworld. Everything else in the mod is plain Lua and a .pak file. The download holds `pk_s.dll` next to its source code (the `source` folder: `pk_s.c` and `build_dll.sh`), so you can read it, build it and compare it.
 
-## Beryl 0.5.1
+## Beryl 0.5.2
 
-- Ambient Occlusion is now in Graphics under Shadows. Light, the default, keeps soft shading in corners and under trees while skipping fine detail from individual objects. Choose Full for Palworld’s original shading.
-- Beryl adds lighter shapes for 11 more decorative rocks and one type of bamboo.
-- After you apply changes, the Graphics menu keeps Beryl’s rows visible as it fades out. This fixes a brief flash of the original rows.
+- Beryl’s controls can disappear when a saved graphics choice is unavailable, even if the game hides that option. Beryl now keeps the game’s rows in place and puts its controls at the bottom of Graphics in that case. Look there if you use DLSS Frame Generation.
+- The DLSS label and Beryl’s labels now keep their names when the menu rearranges the rows. This addresses labels that could read “None”.
+- Your Beryl settings carry over from 0.5.1. The DLL and game assets are unchanged.
 
-[Download the complete mod](https://github.com/leloraxe/Beryl/releases/tag/v0.5.1-beta) · [Update instructions](GUIDE.md)
+[Download the complete mod](https://github.com/leloraxe/Beryl/releases/tag/v0.5.2-beta) · [Update instructions](GUIDE.md)
 
 ## What the DLL does
 
-Beryl's Lua code cannot write a model's level-of-detail thresholds by itself: UE4SS gives Lua no way to do it. `pk_s.dll` does that one job. In 0.5.1, Beryl asks it to write, at each View Distance level, the switch sizes of 1,346 models (1,282 mountains and rocks, 64 trees): the on-screen sizes at which they change shape. In 0.4.4 it did the same job for the mountains and trees of that version.
+Beryl's Lua code cannot write a model's level-of-detail thresholds by itself: UE4SS gives Lua no way to do it. `pk_s.dll` does that one job. In 0.5.2, Beryl asks it to write, at each View Distance level, the switch sizes of 1,346 models (1,282 mountains and rocks, 64 trees): the on-screen sizes at which they change shape. In 0.4.4 it did the same job for the mountains and trees of that version.
 
 - It reads `cmd.txt` and answers in `res.txt`. Both files sit in the mod's own folder, next to the DLL.
 - For each order, it checks that the memory it is given is readable and holds the expected old values, then writes the new thresholds. If the old values do not match, it writes nothing.
@@ -35,7 +35,7 @@ You need LLVM: `clang`, `lld-link` and `llvm-dlltool`.
 ./build_dll.sh
 ```
 
-The build is reproducible (`/brepro`): the same source gives the same bytes. The file shipped in Beryl 0.5.1 Beta is 8,704 bytes, with this SHA-256:
+The build is reproducible (`/brepro`): the same source gives the same bytes. The file shipped in Beryl 0.5.2 Beta is 8,704 bytes, with this SHA-256:
 
 ```
 0d8019f7d2175e28b89de984adf89f314a55c0add2792c5ddb0f531c74772e9f

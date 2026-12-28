@@ -1,4 +1,4 @@
-# Beryl - LOD Optimisation: the full guide (0.5.1 Beta)
+# Beryl - LOD Optimisation: the full guide (0.5.2 Beta)
 
 Download the mod from [Nexus Mods](https://www.nexusmods.com/palworld/mods/6089) or [CurseForge](https://www.curseforge.com/palworld/lua-code-mods/beryl-lod-optimisation). It is one download: it holds the one small compiled file, `pk_s.dll`, and its source code is in this repository ([pk_s.c](pk_s.c)). This page holds every detail: what changes, the settings, the speed figures, the limits and how it was tested.
 
@@ -12,7 +12,7 @@ Most models in Palworld have a list of simpler versions, their levels of detail 
 
 At the default settings, each of the game's own model versions appears exactly where the game shows it, with exceptions described below: the mountains and 64 tree models (both changed in 0.4.4; as of 0.5.1, 182 decor rocks follow the mountain rule too), the stone mill and, online, the pieces of NPC camps (both since 0.4.0), and the large terrain tiles and the top of one house (since 0.5.0). For speed, see "Performance".
 
-**Tested on Palworld 1.1 (client build 27199634) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff).** If you play 1.1 with Beryl 0.4.4 or older, update to this version (see "Other features in 0.5.1"). We verified the menu transition on Linux with Proton.
+**Tested on Palworld 1.1 (client build 27405241) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff).** If you play 1.1 with Beryl 0.4.4 or older, update to this version (see "Other features in 0.5.2"). We checked the Graphics menu on Linux with Proton. NVIDIA hardware and native Windows remain unverified.
 
 ## How to install
 
@@ -40,13 +40,19 @@ You need **Palworld 1.1 on Steam** and a free mod loader, **UE4SS for Palworld 4
 >
 > **Beta.** Beryl has been run on one machine only (Linux with Proton), and the parts that are newest (the changes made for Palworld 1.1 in the `.pak` file, the rocks that now follow the mountain rule, the new tree shapes, the Large Terrain Tiles row, the way Beryl applies its values right after a load, and the oil platform's whole-range loading) are the least tested. Read "Limits and testing" below before you install it.
 
-## New in 0.5.1
+## New in 0.5.2
+
+- Beryl’s controls can disappear when a saved graphics choice is unavailable, even if the game hides that option. Beryl now keeps the game’s rows in place and puts its controls at the bottom of Graphics in that case. Look there if you use DLSS Frame Generation.
+- The DLSS label and Beryl’s labels now keep their names when the menu rearranges the rows. This addresses labels that could read “None”.
+- Your Beryl settings carry over from 0.5.1. The DLL and game assets are unchanged.
+
+## Added in 0.5.1
 
 - Ambient Occlusion is now in Graphics under Shadows. Light, the default, keeps soft shading in corners and under trees while skipping fine detail from individual objects. Choose Full for Palworld’s original shading.
 - Beryl adds lighter shapes for 11 more decorative rocks and one type of bamboo.
 - After you apply changes, the Graphics menu keeps Beryl’s rows visible as it fades out. This fixes a brief flash of the original rows.
 
-## Other features in 0.5.1
+## Other features in 0.5.2
 
 - **Palworld 1.1.** Version 1.1 changed 120 of the models in Beryl's file (121 of those in the file of 0.4.4), mostly around the World Tree. 114 of them only changed their collision: they now carry 1.1's collision and keep Beryl's lighter shapes. 6 were reshaped by 1.1: three mountains get Beryl's extra shape again, cut from 1.1's shapes; two other mountains and an island cliff are left to the game, and Beryl only sets the two mountains' switch distances. 1.1 also changed about 100 game models that Beryl adjusts without replacing: Beryl's version check skips the ones whose number of shapes changed.
 - A new row, "Large Terrain Tiles": the very large ground tiles of the desert, the coast and islands and the canyon can be drawn one or two steps lighter. By default it is one step lighter at View Distance Medium.
@@ -67,7 +73,7 @@ The download holds everything: the `Beryl` folder and `Beryl_P.pak`, with a READ
 
 `pk_s.dll` is the same file that 0.4.3 offered as an optional extra. There is no separate module any more. If you had it, there is nothing to remove: the folder you install replaces it.
 
-What it does in 0.5.1: while the game runs, it writes into the game's memory, at each View Distance level, the on-screen sizes at which mountains and trees change shape. It writes nothing else in the game's memory. It talks with the scripts through two small text files in the `Beryl` folder: it reads its orders from `cmd.txt` and writes its answer to `res.txt`.
+What it does in 0.5.2: while the game runs, it writes into the game's memory, at each View Distance level, the on-screen sizes at which mountains and trees change shape. It writes nothing else in the game's memory. It talks with the scripts through two small text files in the `Beryl` folder: it reads its orders from `cmd.txt` and writes its answer to `res.txt`.
 
 Why a compiled file? Beryl's scripts cannot write these sizes by themselves: UE4SS gives scripts no way to do it.
 
@@ -200,9 +206,9 @@ In motion: the game without mods on the left, an early test build of 0.5.0 on th
 
 ## Performance
 
-**No speed figure is claimed for 0.5.1 as a whole: it has not been benchmarked yet.** The mountain rule, the tree switch, the smaller file and the changes made for Palworld 1.1 have no figure of their own, and nothing here comes from a Steam Deck. The bench machine is a Ryzen 7 8700G with Radeon 780M integrated graphics, with Linux and Proton.
+**No speed figure is claimed for 0.5.2 as a whole: it has not been benchmarked yet.** The mountain rule, the tree switch, the smaller file and the changes made for Palworld 1.1 have no figure of their own, and nothing here comes from a Steam Deck. The bench machine is a Ryzen 7 8700G with Radeon 780M integrated graphics, with Linux and Proton.
 
-**Night of 14 December 2026, on Palworld 1.0.5:** at Medium, in a new world with no other mod, on the 12 views of the bench (geometric mean), 0.4.4 as published gave **+3.75 %** against the game without mods, and an early test build of 0.5.0 (with the rarely placed trees given back and the game's own ground; without Large Terrain Tiles and the changes made for Palworld 1.1) gave **+3.54 %**. That night the bench machine had its RAM at 5200 MHz. These are figures of those builds, not of the 0.5.1 files as shipped.
+**Night of 14 December 2026, on Palworld 1.0.5:** at Medium, in a new world with no other mod, on the 12 views of the bench (geometric mean), 0.4.4 as published gave **+3.75 %** against the game without mods, and an early test build of 0.5.0 (with the rarely placed trees given back and the game's own ground; without Large Terrain Tiles and the changes made for Palworld 1.1) gave **+3.54 %**. That night the bench machine had its RAM at 5200 MHz. These are figures of those builds, not of the 0.5.2 files as shipped.
 
 Parts measured on their own, at Medium, on that machine, with the part switched on against switched off:
 
@@ -210,7 +216,7 @@ Parts measured on their own, at Medium, on that machine, with the part switched 
 - The game's own ground detail (Custom Terrain off, the 0.5.0 default) against a close copy of the light Low ground of 0.4.4: it costs up to about 1 % on four views, and 0.12 % on average (14 December 2026).
 - In 0.4.4: the small palm tree's far shape, **+2.2 %** at a view of a palm grove on the beach, **+0.3 %** at a second view (4 December 2026); the new light spruce shapes, **+0.2 %** in a forest, within the noise of the bench (5 December 2026).
 
-These are not figures of the 0.5.1 files as shipped, and all of them were measured on Palworld 1.0.5, before 1.1. The bench's own noise is up to about 1 %.
+These are not figures of the 0.5.2 files as shipped, and all of them were measured on Palworld 1.0.5, before 1.1. The bench's own noise is up to about 1 %.
 
 For comparison only, this is 0.4.3, which had a different mountain rule and no tree switch, so these figures do not carry over to 0.5.0. They were measured on 2 December 2026 at Medium, in a new world with no other mod, on the same machine: 0.4.3 as installed (its default ground included, with its optional Detail Distance extra) against the game without Beryl, the mean of a run just before and a run just after. Each figure is the change in frames per second for one view.
 
@@ -229,7 +235,7 @@ Results on your machine may differ: please tell us what you see.
 
 ## What you need
 
-- **Palworld 1.1**, on a PC (client build 27199634). Beryl 0.5.1 is made for 1.1; older game versions were not tried with it.
+- **Palworld 1.1**, on a PC (client build 27405241). Beryl 0.5.2 is made for 1.1; older game versions were not tried with it.
 - **UE4SS for Palworld**, version 4.0.0 (Git SHA **30afe5ff**), installed separately. It is not included.
   - [UE4SS for Palworld 4.0.0 on GitHub](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0) (download `UE4SS-Palworld.zip`)
   - [UE4SS for Palworld on Nexus Mods](https://www.nexusmods.com/palworld/mods/2237)
@@ -259,11 +265,11 @@ Short version. The full steps, with update and removal, are in `INSTALL.txt` (in
 3. Copy `Beryl_P.pak` into `Pal/Content/Paks/~mods/` (create the folder if it is missing). Do not rename it.
 4. Start Palworld and open the Graphics settings. To check that `pk_s.dll` loaded, open `UE4SS.log` in your UE4SS folder and look for the `[Beryl] Mountain and tree thresholds:` line (see "One download").
 
-Coming from an earlier version (0.1.0 to 0.5.0)? Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files as in steps 2 and 3, then put `settings.ini` back into the new `Beryl` folder. A `settings.ini` from 0.4.3 or 0.4.4 keeps working, except that the Detail Distance choice of 0.4.3 is ignored. If you had the optional module of 0.4.3, there is nothing else to remove: the same `pk_s.dll` is in this download.
+Coming from an earlier version (0.1.0 to 0.5.1)? Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files as in steps 2 and 3, then put `settings.ini` back into the new `Beryl` folder. A `settings.ini` from 0.4.3 or 0.4.4 keeps working, except that the Detail Distance choice of 0.4.3 is ignored. If you had the optional module of 0.4.3, there is nothing else to remove: the same `pk_s.dll` is in this download.
 
 ## Limits and testing
 
-- **Beta.** Run in the game on **one machine** only, on Linux with Proton. The runs and looks in game described below were made on Palworld 1.0.5, with test builds and the UE4SS of that time. On Palworld 1.1 (client build 27199634) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff), we verified the Graphics menu transition in game. Native Windows is **not verified**. Other game or UE4SS versions are not verified.
+- **Beta.** Run in the game on **one machine** only, on Linux with Proton. The runs and looks in game described below were made on Palworld 1.0.5, with test builds and the UE4SS of that time. On Palworld 1.1 (client build 27405241) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff), we tested the Graphics menu on AMD hardware with a simulated unavailable Frame Generation choice. Native Windows is **not verified**. Other game or UE4SS versions are not verified.
 - The mod does not check the game version. Palworld 1.1 showed why this matters: it changed 121 of the models in the `.pak` file of 0.4.4, and that file, made for 1.0.5, puts the old copies back (older versions were not compared): it puts the collision of 1.0.5 back on 114 of them and, for two of them, may read data of the wrong size when the model loads (a possible crash, not seen in game). Beryl 0.5.1 is the version made for 1.1. After the next game update, look for a Beryl version that names it. Until there is one, the safe choice is to remove Beryl completely (see "Removing Beryl completely" in `INSTALL.txt` (in the download)); if the game fails to start after an update, remove the `.pak` file first. A game update that changes the mountain files can also make `pk_s.dll` refuse to write (see below).
 - **Another mod that replaces models.** If another mod replaces the same files as Beryl's `.pak` file, for example a stone mill, which one wins has not been studied. `pk_s.dll` writes the shape sizes of a model only if the model in memory is Beryl's own or the game's own. A model that another mod replaced is left exactly as that mod made it, and the log counts it ("refused"). On Palworld 1.1, one mountain (an island cliff) changed its sizes, so Beryl leaves it to the game: the log counts it as refused whenever it is loaded, even with no other mod. That is expected and harmless. If four mountains or more are refused in one pass and none is accepted, Beryl takes it that these are not its files: it puts back what it wrote and switches the writing off until the game restarts, for mountains and trees alike (the log says `off, PAK values kept`). A refused tree never counts toward those four: a mod that replaces trees cannot switch the mountain sizes off. None of this has been seen in game, and no mod that replaces trees was tried.
 - **`pk_s.dll` is the newest part.** If it is missing, removed by an antivirus, or cannot write (for example after a game update), Beryl keeps working with the sizes stored in the `.pak` file, as described in "One download". The menu says nothing; only `UE4SS.log` does. This fallback has been tested outside the game with our own test scripts, not seen in game.

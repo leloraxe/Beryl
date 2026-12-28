@@ -2,6 +2,16 @@
 
 The full history of Beryl - LOD Optimisation. The downloads carry the last five versions only.
 
+## 0.5.2-beta - Missing Graphics controls and labels
+
+- Beryl’s controls can disappear when a saved graphics choice is unavailable, even if the game hides that option. Beryl now keeps the game’s rows in place and puts its controls at the bottom of Graphics in that case. Look there if you use DLSS Frame Generation.
+- The DLSS label and Beryl’s labels now keep their names when the menu rearranges the rows. This addresses labels that could read “None”.
+- Your Beryl settings carry over from 0.5.1. The DLL and game assets are unchanged.
+
+Tested on Palworld 1.1 (client build 27405241) with UE4SS for Palworld 4.0.0 (Git SHA 30afe5ff). We checked the title-screen menu, Apply and reopening on Linux with Proton and an AMD GPU. We simulated an unavailable Frame Generation choice inside the game. Native Windows, NVIDIA hardware and dedicated server play remain unverified for this update.
+
+- Coming from an earlier version (0.1.0 to 0.5.1): same folder and same file names, the `Beryl` folder and `Beryl_P.pak`. Close the game, copy `settings.ini` out of the old `Beryl` folder, delete the old `Beryl` folder and the old `Beryl_P.pak`, install the new files, and put `settings.ini` back (see "Updating Beryl" in `INSTALL.txt`).
+
 ## 0.5.1-beta - Ambient Occlusion, rocks, bamboo and the Graphics menu
 
 - Ambient Occlusion is now in Graphics under Shadows. Light, the default, keeps soft shading in corners and under trees while skipping fine detail from individual objects. Choose Full for Palworld’s original shading.
